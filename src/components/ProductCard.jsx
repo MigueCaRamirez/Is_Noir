@@ -6,8 +6,8 @@ import {
   getAvailableStock,
   getImageFocus,
   getProductImages,
-  resolveProductImage,
 } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 export default function ProductCard({ product, onSelect }) {
   const [activeImage, setActiveImage] = useState(0)
@@ -39,9 +39,10 @@ export default function ProductCard({ product, onSelect }) {
         >
           {currentImage ? (
             <img
-              src={resolveProductImage(currentImage)}
+              src={optimizeCloudinaryUrl(currentImage, { width: 700 })}
               alt={product.nombre}
               loading="lazy"
+              decoding="async"
               className="product-card__image"
               style={{ objectPosition: focus }}
             />
@@ -78,9 +79,10 @@ export default function ProductCard({ product, onSelect }) {
                 aria-pressed={activeImage === index}
               >
                 <img
-                  src={resolveProductImage(image)}
+                  src={optimizeCloudinaryUrl(image, { width: 400 })}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: focus }}
                 />
               </button>
