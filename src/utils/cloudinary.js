@@ -23,7 +23,7 @@ export function optimizeCloudinaryUrl(url, options = {}) {
     width = null,
     height = null,
     crop = null,
-    quality = 'auto',
+    quality = 'auto:best',
     format = 'auto',
   } = options;
 

@@ -319,7 +319,7 @@ export default function ProductModal({ product, onClose, sizeGuide }) {
             <div className="product-modal__arch">
               {currentImage ? (
                 <img
-                  src={optimizeCloudinaryUrl(currentImage, { width: 1400 })}
+                  src={optimizeCloudinaryUrl(currentImage, { width: 1000 })}
                   alt={product.nombre}
                   loading="lazy"
                   decoding="async"
@@ -364,7 +364,7 @@ export default function ProductModal({ product, onClose, sizeGuide }) {
                     aria-pressed={activeImage === index}
                   >
                     <img
-                      src={optimizeCloudinaryUrl(image, { width: 600 })}
+                      src={optimizeCloudinaryUrl(image, { width: 300 })}
                       alt=""
                       loading="lazy"
                       decoding="async"

@@ -39,7 +39,7 @@ export default function ProductCard({ product, onSelect }) {
         >
           {currentImage ? (
             <img
-              src={optimizeCloudinaryUrl(currentImage, { width: 700 })}
+              src={optimizeCloudinaryUrl(currentImage, { width: 650 })}
               alt={product.nombre}
               loading="lazy"
               decoding="async"
@@ -79,7 +79,7 @@ export default function ProductCard({ product, onSelect }) {
                 aria-pressed={activeImage === index}
               >
                 <img
-                  src={optimizeCloudinaryUrl(image, { width: 400 })}
+                  src={optimizeCloudinaryUrl(image, { width: 300 })}
                   alt=""
                   loading="lazy"
                   decoding="async"
