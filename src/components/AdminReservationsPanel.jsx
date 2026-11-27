@@ -14,8 +14,8 @@ import {
   formatCOP,
   formatCountdown,
   formatDateTime,
-  resolveProductImage,
 } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import {
   cancelReservationAsAdmin,
   confirmReservationAsSold,
@@ -52,7 +52,7 @@ function ReservationCard({ reservation, now, busy, onConfirm, onCancel }) {
           <div className="admin-reservation__item" key={item.id}>
             <div className="admin-reservation__image">
               {item.imagen_url ? (
-                <img src={resolveProductImage(item.imagen_url)} alt="" />
+                <img src={optimizeCloudinaryUrl(item.imagen_url, { width: 400 })} alt="" loading="lazy" decoding="async" />
               ) : (
                 <ShoppingBag size={16} />
               )}

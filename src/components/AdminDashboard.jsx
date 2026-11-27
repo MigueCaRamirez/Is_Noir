@@ -26,7 +26,8 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { formatCOP, formatDate, formatDateTime, resolveProductImage } from '../lib/format'
+import { formatCOP, formatDate, formatDateTime } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import {
   deleteProduct,
   fetchAdminProducts,
@@ -546,7 +547,7 @@ export default function AdminDashboard({ onClose, onCatalogChanged }) {
                     <div className="admin-product-row__main">
                       <div className="admin-product-row__image">
                         {product.imagen_url ? (
-                          <img src={resolveProductImage(product.imagen_url)} alt="" loading="lazy" />
+                          <img src={optimizeCloudinaryUrl(product.imagen_url, { width: 400 })} alt="" loading="lazy" decoding="async" />
                         ) : (
                           <Package size={19} />
                         )}
@@ -739,7 +740,7 @@ export default function AdminDashboard({ onClose, onCatalogChanged }) {
                   >
                     <div className="admin-news-card__media">
                       {item.imagen_url ? (
-                        <img src={resolveProductImage(item.imagen_url)} alt="" loading="lazy" />
+                        <img src={optimizeCloudinaryUrl(item.imagen_url, { width: 400 })} alt="" loading="lazy" decoding="async" />
                       ) : (
                         <Butterfly />
                       )}

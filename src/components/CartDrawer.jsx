@@ -16,8 +16,8 @@ import {
   formatCountdown,
   formatCOP,
   getProductImages,
-  resolveProductImage,
 } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { buildWhatsAppUrl } from '../services/orderService'
 import { registerCartInterest } from '../services/reservationService'
 import { Butterfly } from './Logo'
@@ -135,7 +135,7 @@ export default function CartDrawer({ onGoToShop }) {
                     <article className="cart-item" key={item.id}>
                       <div className="cart-item__image">
                         {image ? (
-                          <img src={resolveProductImage(image)} alt={item.nombre} />
+                          <img src={optimizeCloudinaryUrl(image, { width: 400 })} alt={item.nombre} loading="lazy" decoding="async" />
                         ) : (
                           <Butterfly />
                         )}

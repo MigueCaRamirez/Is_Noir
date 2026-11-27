@@ -12,7 +12,8 @@ import {
   X,
 } from 'lucide-react'
 import { CLOTHING_SIZES, IMAGE_FOCUS_OPTIONS } from '../data/catalogOptions'
-import { getProductImages, normalizeImageFocus, resolveProductImage } from '../lib/format'
+import { getProductImages, normalizeImageFocus } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { createProduct, updateProduct } from '../services/productService'
 import { emptyTaxonomies, fetchTaxonomies } from '../services/taxonomyService'
 import {
@@ -158,7 +159,7 @@ export default function AdminProductForm({ initialProduct = null, onSaved, onCan
     () => [
       ...images.map((url) => ({
         key: url,
-        preview: resolveProductImage(url),
+        preview: optimizeCloudinaryUrl(url, { width: 600 }),
         existing: true,
         url,
       })),

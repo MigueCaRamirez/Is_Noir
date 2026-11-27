@@ -24,8 +24,8 @@ import {
   getSizeOptions,
   getSizeStock,
   isSingleSize,
-  resolveProductImage,
 } from '../lib/format'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { buildSingleProductWhatsAppUrl } from '../services/orderService'
 import { registerCartInterest } from '../services/reservationService'
 import { fallbackSizeGuide } from '../services/sizeGuideService'
@@ -68,7 +68,7 @@ function SizeGuideCard({ guide, onClose }) {
         <h2 id="size-guide-title">{guide?.titulo || 'Guía de tallas'}</h2>
         {guide?.imagen_url ? (
           <div className="size-guide__image">
-            <img src={resolveProductImage(guide.imagen_url)} alt="Guía de tallas IS NOIR" />
+            <img src={optimizeCloudinaryUrl(guide.imagen_url, { width: 600 })} alt="Guía de tallas IS NOIR" loading="lazy" decoding="async" />
           </div>
         ) : null}
         <div className="size-guide__copy">
@@ -229,8 +229,10 @@ export default function ProductModal({ product, onClose, sizeGuide }) {
             <div className="product-modal__arch">
               {currentImage ? (
                 <img
-                  src={resolveProductImage(currentImage)}
+                  src={optimizeCloudinaryUrl(currentImage, { width: 1000 })}
                   alt={product.nombre}
+                  loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: focus }}
                 />
               ) : (
@@ -272,8 +274,10 @@ export default function ProductModal({ product, onClose, sizeGuide }) {
                     aria-pressed={activeImage === index}
                   >
                     <img
-                      src={resolveProductImage(image)}
+                      src={optimizeCloudinaryUrl(image, { width: 300 })}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{ objectPosition: focus }}
                     />
                   </button>
