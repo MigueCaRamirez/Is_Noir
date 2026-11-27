@@ -24,7 +24,6 @@ import {
   getSizeOptions,
   getSizeStock,
   isSingleSize,
-  resolveProductImage,
 } from '../lib/format'
 import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { buildSingleProductWhatsAppUrl } from '../services/orderService'
@@ -69,7 +68,7 @@ function SizeGuideCard({ guide, onClose }) {
         <h2 id="size-guide-title">{guide?.titulo || 'Guía de tallas'}</h2>
         {guide?.imagen_url ? (
           <div className="size-guide__image">
-            <img src={resolveProductImage(guide.imagen_url)} alt="Guía de tallas IS NOIR" />
+            <img src={optimizeCloudinaryUrl(guide.imagen_url, { width: 600 })} alt="Guía de tallas IS NOIR" loading="lazy" decoding="async" />
           </div>
         ) : null}
         <div className="size-guide__copy">
